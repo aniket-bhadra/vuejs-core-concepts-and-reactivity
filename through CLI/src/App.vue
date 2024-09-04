@@ -1,24 +1,32 @@
 <script>
+import { ref } from "vue";
+
 export default {
-  data() {
-    return {
-      name: "John Doe",
-      status: false,
-      online: "not available",
-      tasks: ["writting", "reading", "speaking", "explaining"],
-      link: "https://googlsssse.com",
-    };
-  },
-  methods: {
-    toggleOnline() {
-      if (this.online === "yes") {
-        this.online = "not available";
-      } else if (this.online === "not available") {
-        this.online = "no";
+  setup() {
+    const name = ref("Jane Doe");
+    const status = ref(false);
+    let online = ref("not available");
+    const tasks = ref(["writting", "reading", "speaking", "explaining"]);
+    const link = ref("https://youtube.com");
+
+    const toggleOnline = () => {
+      if (online.value === "yes") {
+        online.value = "not available";
+      } else if (online.value === "not available") {
+        online.value = "no";
       } else {
-        this.online = "yes";
+        online.value = "yes";
       }
-    },
+      // console.log(online);
+    };
+    return {
+      name,
+      status,
+      online,
+      tasks,
+      link,
+      toggleOnline,
+    };
   },
 };
 </script>
@@ -45,7 +53,8 @@ export default {
   <a href="link">click for google</a>
   <!-- works same, so when we put :, then we are basically saying this href is dynamic,as varible, like here if we put :alt then whatever we put inside string that is act as varible but if put only alt, then whatever we put as string, that will accepted only as value -->
   <!-- <img src="" alt="link"> -->
-  <br /> <br>
+  <br />
+  <br />
   <!-- <button v-on:click="toggleOnline">Change status</button> -->
   <!-- or -->
   <button @click="toggleOnline">Change online</button>
