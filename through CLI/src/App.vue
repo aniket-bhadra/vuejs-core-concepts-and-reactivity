@@ -1,33 +1,20 @@
-<script>
+<script setup>
 import { ref } from "vue";
 
-export default {
-  setup() {
-    const name = ref("Jane Doe");
-    const status = ref(false);
-    let online = ref("not available");
-    const tasks = ref(["writting", "reading", "speaking", "explaining"]);
-    const link = ref("https://youtube.com");
+const name = ref("Jane Doe");
+const status = ref(false);
+let online = ref("not available");
+const tasks = ref(["writting", "reading", "speaking", "explaining"]);
+const link = ref("https://youtube.com");
 
-    const toggleOnline = () => {
-      if (online.value === "yes") {
-        online.value = "not available";
-      } else if (online.value === "not available") {
-        online.value = "no";
-      } else {
-        online.value = "yes";
-      }
-      // console.log(online);
-    };
-    return {
-      name,
-      status,
-      online,
-      tasks,
-      link,
-      toggleOnline,
-    };
-  },
+const toggleOnline = () => {
+  if (online.value === "yes") {
+    online.value = "not available";
+  } else if (online.value === "not available") {
+    online.value = "no";
+  } else {
+    online.value = "yes";
+  }
 };
 </script>
 
