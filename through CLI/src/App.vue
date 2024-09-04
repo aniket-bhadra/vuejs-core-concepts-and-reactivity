@@ -6,6 +6,7 @@ const status = ref(false);
 let online = ref("not available");
 const tasks = ref(["writting", "reading", "speaking", "explaining"]);
 const link = ref("https://youtube.com");
+const newTask = ref("");
 
 const toggleOnline = () => {
   if (online.value === "yes") {
@@ -15,6 +16,17 @@ const toggleOnline = () => {
   } else {
     online.value = "yes";
   }
+};
+
+const addTask = () => {
+  if (newTask.value.trim() !== "") {
+    tasks.value.push(newTask.value);
+    newTask.value = "";
+  }
+};
+
+const deleteTask = (index) => {
+  tasks.value.splice(index, 1);
 };
 </script>
 
@@ -28,16 +40,28 @@ const toggleOnline = () => {
   <p v-else-if="online === 'not available'">user pending</p>
   <p v-else>user offline</p>
 
+  <form @submit.prevent="addTask">
+    <label for="newTask">Add Task</label>
+    <input type="text" id="newTask" name="newTask" v-model="newTask" />
+    <button type="submit">Add</button>
+  </form>
+
   <!-- iterate over array items -->
   <h3>Tasks:</h3>
   <ul>
     <!-- works similar like for in loop -->
-    <li v-for="task in tasks" :key="task">{{ task }}</li>
+    <li v-for="(task, index) in tasks" :key="task">
+      <span>
+        {{ task }}
+      </span>
+      <button @click="deleteTask(index)">X</button>
+    </li>
   </ul>
 
   <!-- bind piece of data to an attribute -->
   <!-- <a v-bind:href="link">click for google</a> -->
-  <a href="link">click for google</a>
+  <!-- or -->
+  <a :href="link">click for google</a>
   <!-- works same, so when we put :, then we are basically saying this href is dynamic,as varible, like here if we put :alt then whatever we put inside string that is act as varible but if put only alt, then whatever we put as string, that will accepted only as value -->
   <!-- <img src="" alt="link"> -->
   <br />
