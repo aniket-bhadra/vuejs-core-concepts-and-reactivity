@@ -41,3 +41,18 @@ The .value property is special because Vue automatically tracks its changes and 
 When you console log the ref object, you see that .value is different from other properties because it holds the reactive value you're working with,while the rest of the object isn't reactive.
 
 So, the special behavior you're noticing is due to Vue's reactivity system, which only tracks changes to the .value property.
+
+
+### css
+In Vue.js, CSS inside the <style> tag by default applies globally to the entire app.
+
+in app.vue---
+<template>
+  <div>
+    <ChildComponent />
+  </div>
+</template>
+
+<style scoped>
+/* This will apply to App.vue and its child elements, but not to other components outside of App.vue */
+</style>
