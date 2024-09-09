@@ -111,3 +111,13 @@ does the same thing but unlike <a>, <Routerlink> does not reloads.
 - If no route matches, the catch-all `/:catchAll(.*)` captures anything and renders the "Not Found" component.
 - That's why the "Not Found" route must be at the **end** to catch any unmatched URLs.
 
+
+### where to put v-for directive?
+
+ The `v-for` directive should always be placed on the element or component that needs to be repeated based on the number of items in the array or object.
+
+- If **a specific element** or **a component** (e.g., `<li>`, `<div>`, `<JobListing />`, `<TaskItem />`, etc.) needs to be repeated, you put the `v-for` on that element.
+
+The parent container should not have `v-for` unless the entire container itself needs to be repeated, which is usually not the case for most layouts.
+
+So, whenever you're using `v-for`, think about which part of your template (element or component) should appear multiple times, and place the directive there.
