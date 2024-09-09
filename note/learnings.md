@@ -121,3 +121,51 @@ does the same thing but unlike <a>, <Routerlink> does not reloads.
 The parent container should not have `v-for` unless the entire container itself needs to be repeated, which is usually not the case for most layouts.
 
 So, whenever you're using `v-for`, think about which part of your template (element or component) should appear multiple times, and place the directive there.
+
+### vue.js internal working
+
+Vue also uses a Virtual DOM similar to React to efficiently update the real DOM. Here's how Vue does it:
+
+Steps Vue Follows:
+Template Re-evaluation: When a reactive variable or prop changes, Vue re-evaluates the template. During this process, Vue creates a new Virtual DOM tree.
+
+Virtual DOM Diffing: Vue compares the new Virtual DOM tree with the previous Virtual DOM (the one from the last render). This is called "diffing". It figures out exactly what has changed between the two trees.
+
+DOM Patching: Once Vue identifies the differences, it efficiently updates (or "patches") only the parts of the real DOM that need to change. This minimizes expensive DOM operations.
+
+Summary:
+Vue uses a Virtual DOM just like React.
+It creates a new Virtual DOM on each reactive change, compares it with the previous one, and only patches the changed parts of the real DOM.
+So, Vue’s approach is very similar to React, relying on Virtual DOM to optimize rendering and DOM updates.
+
+1. **Reactive Variables**:
+   - If a reactive variable is **used** in the template (directly or indirectly via a function), then when it changes, the whole template is re-evaluated.
+   - If the reactive variable is **not used** in the template, changing it will **not trigger** any template re-evaluation.
+   - In both cases, the script doesn't re-run.
+
+2. **Props**:
+   - Props work similarly. If a prop is **used** in the template (directly or indirectly via a function), the template is re-evaluated when it changes.
+   - **Even if a prop is not used in the template**, changing it **may still trigger template re-evaluation**, especially if Vue detects that the prop is passed down to child components.
+ - In both cases, the script doesn't re-run.
+
+
+ **neither the script re-runs** when a reactive variable or prop changes. Vue **only re-evaluates the template**.but we can re-run parts of the script** in 2 ways---
+   
+ **Two Ways to Re-Run Parts of the Script**:
+
+   - **1. Function passed in the template** (excluding event handlers):
+     - Every time the template re-evaluates, this function will execute.
+     - Even if the data the function depends on hasn’t changed, it will still execute on every template re-evaluation. This can be inefficient.
+
+   - **2. Computed callback**:
+     - Computed properties are cached, so they only re-run when their **dependencies change** (reactive variables or props).
+     - If the template re-evaluates for some other reason, the computed property won’t re-run unless its dependencies change. This makes it more efficient.
+
+
+ **both ways re-run parts of the script**, but:
+  - **Template functions** run **every time** the template re-evaluates (inefficient).
+  - **Computed properties** are **smart** and run only when their dependencies change (efficient).
+
+ Functions in the template may be used for simpler or less expensive operations, while computed properties are best for expensive calculations. 
+
+
