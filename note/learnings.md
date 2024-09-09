@@ -68,3 +68,46 @@ In the template: Vue automatically accesses the .value for you. So when you use 
 ### type conversion
 
 Vue.js automatically attempts to cast props to the correct type based on the prop definition. if i defined `limit` prop as a `Number`, and while passing i give as string, Vue converts the string to a number. However, it's still best practice to use `:limit="4"` to avoid relying on implicit type conversion.
+
+### vue router
+
+createRouter(): This sets up the router in your Vue.js app.
+
+1. **`createWebHistory()`** sets up the router to use browser history mode, using clean URLs (without `#`) and handling the browser's back/forward buttons.
+2. **`import.meta.env.BASE_URL`** provides the base URL (like `/` for localhost or `https://hungrydip.in/` for production) from environment variables.
+3. The base URL helps the router know where the app is hosted and how to construct URLs properly.
+4. Together, they ensure smooth navigation using the correct base path and the browser's history API for managing navigation.
+   so,
+
+`history: createWebHistory(import.meta.env.BASE_URL),`
+
+ensures that the back/forward buttons work seamlessly by using the browser's history API. It also makes sure the URLs are correctly formed based on the environment (like localhost or production).
+
+What does createRouter() return?
+
+It returns a router instance that handles URL navigation in your app.
+
+What does the name property in routes do?
+
+The name property allows you to refer to a route by name instead of path (e.g., using router.push({ name: 'home' })). If you remove it, you must always navigate using the path (router.push('/')). It simplifies navigation, especially in larger apps.
+
+#### <Routerlink> vs <a>
+does the same thing but unlike <a>, <Routerlink> does not reloads.
+
+#### not found router configuration in index.js
+  {
+      path: "/:catchAll(.*)",
+      name: "not-found",
+      component: NotFoundView,
+    },
+    Here’s a simpler summary:
+
+- **`:catchAll`** captures any dynamic value in the URL.
+- **`(.*)`** is a pattern that matches **everything** after the `/`.
+- It's used to catch all invalid or unknown routes for the "Not Found" page.
+
+- Vue checks routes **from top to bottom**.
+- If a route matches, it renders that component.
+- If no route matches, the catch-all `/:catchAll(.*)` captures anything and renders the "Not Found" component.
+- That's why the "Not Found" route must be at the **end** to catch any unmatched URLs.
+
