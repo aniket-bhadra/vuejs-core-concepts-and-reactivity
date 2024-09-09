@@ -1,32 +1,7 @@
 <script setup>
 import { RouterLink, useRoute } from "vue-router";
 import logo from "@/assets/img/logo.png";
-import { ref } from "vue";
 
-import TestingComponent from "./TestingComponent.vue";
-
-let indicator = ref(true);
-
-function changeIndicator() {
-  return (indicator.value = !indicator.value);
-}
-
-function checking() {
-  console.log("checking!!!");
-}
-let flag = ref(false);
-
-function displayFlag() {
-  return flag.value ? "angel" : "joe";
-}
-function toggleFlag() {
-  flag.value = !flag.value;
-}
-
-// function checking2() {
-//   console.log("chekcing2!!!");
-// }
-// checking2();
 const isActiveLink = (routePath) => {
   const route = useRoute();
   return route.path === routePath;
@@ -93,15 +68,5 @@ const isActiveLink = (routePath) => {
         </div>
       </div>
     </div>
-
-    <!-- <div>
-      {{ checking() }}
-    </div> -->
   </nav>
-  <div>
-    <!-- <h1>{{ displayFlag() }}</h1> -->
-    <!-- <button @click="toggleFlag">toggleFlag</button> -->
-    <button @click="changeIndicator">changeIndicator</button>
-    <TestingComponent :indicator="indicator" />
-  </div>
 </template>
