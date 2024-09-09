@@ -92,29 +92,27 @@ What does the name property in routes do?
 The name property allows you to refer to a route by name instead of path (e.g., using router.push({ name: 'home' })). If you remove it, you must always navigate using the path (router.push('/')). It simplifies navigation, especially in larger apps.
 
 #### <Routerlink> vs <a>
+
 does the same thing but unlike <a>, <Routerlink> does not reloads.
 
 #### not found router configuration in index.js
-  {
-      path: "/:catchAll(.*)",
-      name: "not-found",
-      component: NotFoundView,
-    },
-    Here’s a simpler summary:
+
+{
+path: "/:catchAll(.\*)",
+name: "not-found",
+component: NotFoundView,
+},
+Here’s a simpler summary:
 
 - **`:catchAll`** captures any dynamic value in the URL.
 - **`(.*)`** is a pattern that matches **everything** after the `/`.
 - It's used to catch all invalid or unknown routes for the "Not Found" page.
 
-- Vue checks routes **from top to bottom**.
-- If a route matches, it renders that component.
-- If no route matches, the catch-all `/:catchAll(.*)` captures anything and renders the "Not Found" component.
-- That's why the "Not Found" route must be at the **end** to catch any unmatched URLs.
-
+Vue Router first checks the defined routes like /jobs, and if one of them matches, it navigates there. If none of the defined routes match, then it falls back to the /:catchAll(.\*) route, which is typically used for handling 404 "Not Found" pages.so the order of route definitions does not matter.
 
 ### where to put v-for directive?
 
- The `v-for` directive should always be placed on the element or component that needs to be repeated based on the number of items in the array or object.
+The `v-for` directive should always be placed on the element or component that needs to be repeated based on the number of items in the array or object.
 
 - If **a specific element** or **a component** (e.g., `<li>`, `<div>`, `<JobListing />`, `<TaskItem />`, etc.) needs to be repeated, you put the `v-for` on that element.
 
@@ -139,6 +137,7 @@ It creates a new Virtual DOM on each reactive change, compares it with the previ
 So, Vue’s approach is very similar to React, relying on Virtual DOM to optimize rendering and DOM updates.
 
 1. **Reactive Variables**:
+
    - If a reactive variable is **used** in the template (directly or indirectly via a function), then when it changes, the whole template is re-evaluated.
    - If the reactive variable is **not used** in the template, changing it will **not trigger** any template re-evaluation.
    - In both cases, the script doesn't re-run.
@@ -146,26 +145,25 @@ So, Vue’s approach is very similar to React, relying on Virtual DOM to optimiz
 2. **Props**:
    - Props work similarly. If a prop is **used** in the template (directly or indirectly via a function), the template is re-evaluated when it changes.
    - **Even if a prop is not used in the template**, changing it **may still trigger template re-evaluation**, especially if Vue detects that the prop is passed down to child components.
- - In both cases, the script doesn't re-run.
 
+- In both cases, the script doesn't re-run.
 
- **neither the script re-runs** when a reactive variable or prop changes. Vue **only re-evaluates the template**.but we can re-run parts of the script** in 2 ways---
-   
- **Two Ways to Re-Run Parts of the Script**:
+**neither the script re-runs** when a reactive variable or prop changes. Vue **only re-evaluates the template**.but we can re-run parts of the script\*\* in 2 ways---
 
-   - **1. Function passed in the template** (excluding event handlers):
-     - Every time the template re-evaluates, this function will execute.
-     - Even if the data the function depends on hasn’t changed, it will still execute on every template re-evaluation. This can be inefficient.
+**Two Ways to Re-Run Parts of the Script**:
 
-   - **2. Computed callback**:
-     - Computed properties are cached, so they only re-run when their **dependencies change** (reactive variables or props).
-     - If the template re-evaluates for some other reason, the computed property won’t re-run unless its dependencies change. This makes it more efficient.
+- **1. Function passed in the template** (excluding event handlers):
 
+  - Every time the template re-evaluates, this function will execute.
+  - Even if the data the function depends on hasn’t changed, it will still execute on every template re-evaluation. This can be inefficient.
 
- **both ways re-run parts of the script**, but:
-  - **Template functions** run **every time** the template re-evaluates (inefficient).
-  - **Computed properties** are **smart** and run only when their dependencies change (efficient).
+- **2. Computed callback**:
+  - Computed properties are cached, so they only re-run when their **dependencies change** (reactive variables or props).
+  - If the template re-evaluates for some other reason, the computed property won’t re-run unless its dependencies change. This makes it more efficient.
 
- Functions in the template may be used for simpler or less expensive operations, while computed properties are best for expensive calculations. 
+**both ways re-run parts of the script**, but:
 
+- **Template functions** run **every time** the template re-evaluates (inefficient).
+- **Computed properties** are **smart** and run only when their dependencies change (efficient).
 
+Functions in the template may be used for simpler or less expensive operations, while computed properties are best for expensive calculations.
