@@ -279,6 +279,20 @@
         "contactEmail": "newiryl@mailinator.com",
         "contactPhone": "+1 (873) 539-3751"
       }
+    },
+    {
+      "id": "8ff1",
+      "title": "Vue",
+      "type": "Full-Time",
+      "location": "Nam deleniti et volu",
+      "description": "Occaecat sint volupt",
+      "salary": "$150K - $175K",
+      "company": {
+        "name": "Alford and Chen Trading",
+        "description": "Ullam ratione obcaec",
+        "contactEmail": "rawuzujo@mailinator.com",
+        "contactPhone": "+1 (925) 471-7557"
+      }
     }
   ]
 }

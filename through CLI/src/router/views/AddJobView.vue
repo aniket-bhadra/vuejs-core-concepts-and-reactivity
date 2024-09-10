@@ -1,6 +1,7 @@
 <script setup>
 import axios from "axios";
 import { reactive } from "vue";
+import { useToast } from "vue-toastification";
 import router from "..";
 
 const form = reactive({
@@ -16,6 +17,8 @@ const form = reactive({
     contactPhone: "",
   },
 });
+
+const toast = useToast();
 
 const handleSumbit = async () => {
   const newJob = {
@@ -35,11 +38,12 @@ const handleSumbit = async () => {
 
   try {
     const response = await axios.post("/api/jobs", newJob);
-    //@todo-show toast
+    toast.success("Job Added Successfully");
 
     router.push(`/jobs/${response.data.id}`);
   } catch (error) {
-    //@todo-show toast▐
+    console.log("error ", error);
+    toast.error("Job Was Not Added");
   }
 };
 </script>
