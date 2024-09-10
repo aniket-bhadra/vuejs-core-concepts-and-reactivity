@@ -188,3 +188,16 @@ but unlike ref, in template those values should be accessed like state.jobs or s
 #### with react analogy
 lets say we r working on a form, sometimes we want all our form input to store in differnt state variables in react, so in vue we can do that with ref().
 but sometimes we want to store all the input into one state, in vue we can do that with reactive()
+
+### 2way binding in vue vs react--
+In **Vue.js**, two-way data binding is automatic with `v-model`, which handles both reading the input value and updating the bound variable, as well as reflecting changes in the variable back to the input. You simply bind the variable with `v-model`, and Vue manages the updates both ways without additional code.
+
+<input v-model="message" />
+
+
+In **React**, you have to manually implement two-way binding by using a **controlled component**. This involves binding the input’s `value` to a state variable and handling the `onChange` event to capture the new value, then updating the state with `setState` (or `useState` in functional components). React then re-renders the input based on the updated state. 
+
+
+<input type="text" value={message} onChange={(e) => setMessage(e.target.value)} />
+
+Essentially, Vue automates two-way binding, while React requires explicit state and event handling.
