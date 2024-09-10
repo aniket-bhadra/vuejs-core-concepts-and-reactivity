@@ -211,20 +211,6 @@
       }
     },
     {
-      "id": "af48",
-      "title": "Mercedes Dotson",
-      "type": "Internship",
-      "location": "Irure hic porro ad v",
-      "description": "Praesentium eius sun",
-      "salary": "$175K - $200K",
-      "company": {
-        "name": "Moody and Beach Inc",
-        "description": "Eos cupiditate est s",
-        "contactEmail": "tejujenawi@mailinator.com",
-        "contactPhone": "+1 (803) 704-8192"
-      }
-    },
-    {
       "id": "0ee5",
       "title": "Mercedes Dotson",
       "type": "Internship",
@@ -239,34 +225,6 @@
       }
     },
     {
-      "id": "a073",
-      "title": "Mercedes Dotson",
-      "type": "Internship",
-      "location": "Irure hic porro ad v",
-      "description": "Praesentium eius sun",
-      "salary": "$175K - $200K",
-      "company": {
-        "name": "Moody and Beach Inc",
-        "description": "Eos cupiditate est s",
-        "contactEmail": "tejujenawi@mailinator.com",
-        "contactPhone": "+1 (803) 704-8192"
-      }
-    },
-    {
-      "id": "5ed3",
-      "title": "Olga Hines",
-      "type": "Full-Time",
-      "location": "Eu quia vel rerum ci",
-      "description": "Quos amet obcaecati",
-      "salary": "$175K - $200K",
-      "company": {
-        "name": "Michael Coleman Plc",
-        "description": "Numquam dolorem aut ",
-        "contactEmail": "soqan@mailinator.com",
-        "contactPhone": "+1 (781) 429-8336"
-      }
-    },
-    {
       "id": "554d",
       "title": "Hayden Bush",
       "type": "Remote",
@@ -278,20 +236,6 @@
         "description": "Perspiciatis conseq",
         "contactEmail": "newiryl@mailinator.com",
         "contactPhone": "+1 (873) 539-3751"
-      }
-    },
-    {
-      "id": "8ff1",
-      "title": "Vue",
-      "type": "Full-Time",
-      "location": "Nam deleniti et volu",
-      "description": "Occaecat sint volupt",
-      "salary": "$150K - $175K",
-      "company": {
-        "name": "Alford and Chen Trading",
-        "description": "Ullam ratione obcaec",
-        "contactEmail": "rawuzujo@mailinator.com",
-        "contactPhone": "+1 (925) 471-7557"
       }
     }
   ]
