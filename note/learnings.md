@@ -167,3 +167,24 @@ So, Vue’s approach is very similar to React, relying on Virtual DOM to optimiz
 - **Computed properties** are **smart** and run only when their dependencies change (efficient).
 
 Functions in the template may be used for simpler or less expensive operations, while computed properties are best for expensive calculations.
+
+
+### rev vs reactive
+reactive() only takes object, it does not take primitives like strings, booleans, numbers. it uses ref() under the hood.
+ref() can take objects or primitives
+
+ref() has value proeprty for reassigning, reacitve() does not use value & can not be reassigned.we can manipulate the object but reassigned to something else is not allowed.
+
+ const state = reactive({
+  jobs: [],
+  isLoading: true,
+}); 
+
+state = false; ❎
+state.isLoading = false; ✔️ 
+
+but unlike ref, in template those values should be accessed like state.jobs or state.isLoading
+
+#### with react analogy
+lets say we r working on a form, sometimes we want all our form input to store in differnt state variables in react, so in vue we can do that with ref().
+but sometimes we want to store all the input into one state, in vue we can do that with reactive()
