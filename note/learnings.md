@@ -201,3 +201,25 @@ In **React**, you have to manually implement two-way binding by using a **contro
 <input type="text" value={message} onChange={(e) => setMessage(e.target.value)} />
 
 Essentially, Vue automates two-way binding, while React requires explicit state and event handling.
+
+
+
+# few Qs
+### when onMonuted callback gets called for both cases-- initial load and navigation between pages?
+
+1. **Script execution**: First, the component's script executes. This includes defining reactive data, computed properties, methods, etc.
+
+2. **Template rendering**: Vue evaluates the template with the initial state of reactive data and creates the virtual DOM based on that evaluation.
+
+3. **Virtual DOM patching**:
+   - **Initial page load**: Since no actual DOM exists, Vue **builds the real DOM** from the virtual DOM and mounts it to the page.
+   - **Navigating to a new page**: Vue creates a virtual DOM for the new component and compares it with the existing actual DOM from the previous page. Vue updates only the parts of the DOM that differ.
+
+4. **Component mounting**:
+   - **Initial page load**: Vue mounts the newly built DOM.
+   - **Navigating to a new page**: Vue updates the DOM and attaches the new component to the existing DOM.
+  
+5. **`onMounted` callback**: After the DOM is fully mounted or updated & mounted, the `onMounted` lifecycle hook is triggered.
+
+### what app.use() in vue.js?
+`app.use()` comes from Vue's `createApp()` function. It adds plugins (like `router` and `Toast`) to your Vue app, allowing features like navigation and notifications.
