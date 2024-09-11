@@ -15,20 +15,6 @@
       }
     },
     {
-      "id": "2",
-      "title": "Front-End Engineer (Vue)",
-      "type": "Full-Time",
-      "description": "Join our team as a Front-End Developer in sunny Miami, FL. We are looking for a motivated individual with a passion for crafting beautiful and responsive web applications. Experience with UI/UX design principles and a strong attention to detail are highly desirable.",
-      "location": "Miami, FL",
-      "salary": "$70K - $80K",
-      "company": {
-        "name": "Veneer Solutions",
-        "description": "Veneer Solutions is a creative agency specializing in digital design and development. Our team is dedicated to pushing the boundaries of creativity and innovation to deliver exceptional results for our clients.",
-        "contactEmail": "contact@loremipsum.com",
-        "contactPhone": "555-555-5555"
-      }
-    },
-    {
       "id": "3",
       "title": "Vue.js Developer",
       "type": "Full-Time",
@@ -57,18 +43,18 @@
       }
     },
     {
-      "id": "5",
-      "title": "Full Stack Vue Developer",
+      "title": "Full Stack Vue",
       "type": "Full-Time",
-      "description": "Exciting opportunity for a Full-Time Front-End Developer in bustling Atlanta, GA. We are seeking a talented individual with a passion for building elegant and scalable web applications. Join our team and make an impact!",
       "location": "Atlanta, GA",
-      "salary": "$90K - $100K",
+      "description": "Exciting opportunity for a Full-Time Front-End Developer in bustling Atlanta, GA. We are seeking a talented individual with a passion for building elegant and scalable web applications. Join our team and make an impact!",
+      "salary": "Over $200K",
       "company": {
         "name": "Browning Technologies",
         "description": "Browning Technologies is a rapidly growing technology company specializing in e-commerce solutions. We offer a dynamic and collaborative work environment where employees are encouraged to think creatively and innovate.",
         "contactEmail": "contact@consecteturadipisicing.com",
         "contactPhone": "555-555-5555"
-      }
+      },
+      "id": "5"
     },
     {
       "id": "6",
@@ -155,20 +141,6 @@
       }
     },
     {
-      "id": "c2e4",
-      "title": "Tanner Ashley",
-      "type": "Remote",
-      "location": "Veritatis voluptate ",
-      "description": "Cupidatat quis nisi ",
-      "salary": "Under $50K",
-      "company": {
-        "name": "Casey and Hunt Traders",
-        "description": "Ut et sed fugit rep",
-        "contactEmail": "vobopohy@mailinator.com",
-        "contactPhone": "+1 (293) 363-3697"
-      }
-    },
-    {
       "id": "c50a",
       "title": "Mercedes Dotson",
       "type": "Internship",
@@ -208,34 +180,6 @@
         "description": "Eos cupiditate est s",
         "contactEmail": "tejujenawi@mailinator.com",
         "contactPhone": "+1 (803) 704-8192"
-      }
-    },
-    {
-      "id": "0ee5",
-      "title": "Mercedes Dotson",
-      "type": "Internship",
-      "location": "Irure hic porro ad v",
-      "description": "Praesentium eius sun",
-      "salary": "$175K - $200K",
-      "company": {
-        "name": "Moody and Beach Inc",
-        "description": "Eos cupiditate est s",
-        "contactEmail": "tejujenawi@mailinator.com",
-        "contactPhone": "+1 (803) 704-8192"
-      }
-    },
-    {
-      "id": "554d",
-      "title": "Hayden Bush",
-      "type": "Remote",
-      "location": "Ut ipsum mollit repr",
-      "description": "Sit quos pariatur I",
-      "salary": "$90K - $100K",
-      "company": {
-        "name": "Frank Phelps Inc",
-        "description": "Perspiciatis conseq",
-        "contactEmail": "newiryl@mailinator.com",
-        "contactPhone": "+1 (873) 539-3751"
       }
     }
   ]
