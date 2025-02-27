@@ -2,15 +2,158 @@
 
 - makes it easy to create UIs that are dynamic & interactive.
 - optimized performance with the features like virtual DOM
-- allow developers to breakdown the application into smaller reusable compnents which helps in modularity & also since UI is broken into components with their own state & properties which help in organization & managing the codebases.
+- allow developers to breakdown the application into smaller reusable components which helps in modularity & also since UI is broken into components with their own state & properties which help in organization & managing the codebases.
 
 ### why Vue?
 
 - easy to learn
-- simplicty
+- simplicity
 - component based architecture
 - provides better performance & faster initial load time
 - active community & rich ecosystem
+
+Vue’s core library is very lightweight (~20KB gzipped), which contributes to:  
+
+- **Faster Initial Load** – Smaller bundle size means quicker downloads.  
+- **Better Runtime Performance** – Optimized reactivity system reduces unnecessary re-renders.  
+- **Efficient Rendering** – Combines Virtual DOM with fine-grained reactivity for targeted updates.  
+
+This makes Vue fast, especially for small to medium apps.
+
+### React vs Vue
+- **Vue → Simpler Setup:** Easier to start with, thanks to its built-in reactivity and smaller learning curve.  
+- **React → More Scalable:** Better for large applications with complex state management and component reuse.  
+- **Vue → Reactive & Lightweight:** Native reactivity makes state management easier without extra libraries.  
+- **React → Rich Ecosystem:** Huge community, more third-party libraries, and strong corporate backing.
+
+### Vue Structure
+
+```vue
+<template>
+  <!-- Template: Defines the structure & output -->
+  <div>
+    <h2>Hello from Vue.js!</h2>
+    <p>This is a simple Vue component.</p>
+  </div>
+</template>
+
+<script>
+// Script: Handles JavaScript logic
+export default {
+  data() {
+    return {
+      message: "Hello from Vue.js!",
+    };
+  },
+};
+</script>
+
+<style scoped>
+/* Styles: Scoped CSS applies only to this component */
+/* Without "scoped", styles affect all components globally */
+/*
+Scoped CSS in Vue affects the component and its child components **only if** they don’t have their own scoped styles. but It doesn’t affect siblings or parent components. This helps keep styles isolated and avoids unwanted global effects.
+*/
+h2 {
+  color: blue;
+}
+</style>
+```
+Vue can be used with:  
+- **Options API**  
+- **Composition API** (latest)  
+
+Ways to use Vue:  
+- **CDN**  
+- **CLI**  
+
+With **CDN**, both **Options API** and **Composition API** can be used.  
+With **CLI**, both **Options API** and **Composition API** can be used.
+
+cdn--
+````html <!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  </head>
+  <body>
+    <!-- Not accessible here because Vue is not yet mounted -->
+    <h1>{{ message }}</h1> 
+
+    <div id="app">
+      <!-- Only inside this div are Vue variables & methods accessible -->
+      <h1>{{ message }}</h1>
+      <button @click="clickMe">Click me</button>
+    </div>
+
+    <script>
+      const { createApp, ref } = Vue;
+
+      // Using Options API
+      const appOptions = createApp({
+        data() {
+          return {
+            message: "hello from Vue", // Define variables here
+          };
+        },
+        methods: {
+          clickMe() {
+            this.message = "updated!!!!"; // Update the variable
+            console.log("clicked");
+          }, // Define methods here
+        },
+      });
+
+      appOptions.mount("#app");
+
+      // Using Composition API
+      const appComposition = createApp({
+        setup() {
+          // Define reactive variables
+          const message = ref("hello from Vue");
+
+          // Define methods
+          const clickMe = () => {
+            message.value = "updated!!!!"; // Update the variable
+            console.log("clicked");
+          };
+
+          return {
+            message,
+            clickMe
+          };
+        }
+      });
+
+      // Uncomment to use Composition API instead of Options API
+      // appComposition.mount("#app");
+
+      // If mounted on <body>, variables & methods would be accessible anywhere.
+      // Example: createApp({...}).mount("body");
+    </script>
+  </body>
+</html>
+```
+cli--
+options api / composition api-
+same -
+npm create vue@latest projectName
+
+in react we do--
+npm create vite@latest projectName
+or
+npm create vite@latest projectName -- --template react
+
+- Without `-- --template react`, Vite asks you to choose a framework and variant.  
+- With `-- --template react`, it skips selection and directly creates a React project.  
+- Use `react-ts` for TypeScript instead of JavaScript.
+
+npm create vue@latest projectName → Official Vue CLI setup (Vite-based but tailored for Vue).
+npm create vite@latest projectName -- --template vue → Generic Vite setup for Vue.
+Both use Vite, but create-vue includes extra Vue-specific configurations like plugins and tooling.
+
+with cli also we can options api / compostion api
+
 
 ### package.json--
 
@@ -19,7 +162,7 @@
 "vite": "^5.3.1" // Vite development server and build tool
 }
 
-### normal varible vs state
+### normal variable vs state
 
 - In **Vue.js**, when you define a normal variable (like `let online = "not available";`), changes to that variable won't trigger reactivity or re-rendering in the template.
 - To make the variable reactive (like state in React), you need to use **`ref()`**, which allows Vue to track changes and re-render the component when necessary.
