@@ -1,40 +1,41 @@
-# My learning notes on Vue.js
+# My Learning Notes on Vue.js
 
-This reflects my learning and understanding gained through studying Vue.js and building projects with it. However, there may be inaccuracies. I might be incorrect in some places.
-
+This reflects my learning and understanding gained through studying Vue.js and building projects with it. Some details may not be fully accurate, so it’s worth verifying where needed.
 
 ## Table of Contents
 
-- [Introduction to Frontend Frameworks](#introduction-to-frontend-frameworks)
-- [Why Choose Vue.js?](#why-choose-vuejs)
-- [React vs Vue](#react-vs-vue)
-- [Getting Started with Vue](#getting-started-with-vue)
-  - [Installation Methods](#installation-methods)
-  - [CDN Setup](#cdn-setup)
-  - [CLI Setup](#cli-setup)
-- [Vue.js Core Concepts](#vuejs-core-concepts)
-  - [Vue Component Structure](#vue-component-structure)
-  - [Reactivity Basics: Variables vs State](#reactivity-basics-variables-vs-state)
-  - [Working with `ref()` and `reactive()`](#working-with-ref-and-reactive)
-  - [Two-Way Binding in Vue vs React](#two-way-binding-in-vue-vs-react)
-- [Component Lifecycle](#component-lifecycle)
-- [Template Syntax](#template-syntax)
-  - [Directive Placement](#directive-placement)
-- [Vue Router](#vue-router)
-  - [Router Configuration](#router-configuration)
-  - [RouterLink vs Anchor Tags](#routerlink-vs-anchor-tags)
-  - [Not Found Route Configuration](#not-found-route-configuration)
-- [Understanding Vue's Internal Working](#understanding-vues-internal-working)
-  - [Virtual DOM](#virtual-dom)
-  - [Reactivity System in Simple Terms](#reactivity-system-in-simple-terms)
-  - [Script Execution and Re-evaluation](#script-execution-and-re-evaluation)
-  - [What Gets Re-Run When Data Changes](#what-gets-re-run-when-data-changes)
-- [Advanced Topics](#advanced-topics)
-  - [Computed Properties](#computed-properties)
-  - [Type Conversion in Props](#type-conversion-in-props)
-  - [CSS Scoping](#css-scoping)
-  - [The app.use() Method](#the-appuse-method)
-- [Example App](#example-app)
+1. [Introduction to Frontend Frameworks](#introduction-to-frontend-frameworks)
+2. [Why Choose Vue.js?](#why-choose-vuejs)
+3. [React vs Vue](#react-vs-vue)
+4. [Getting Started with Vue](#getting-started-with-vue)
+   - [Installation Methods](#installation-methods)
+   - [CDN Setup](#cdn-setup)
+   - [CLI Setup](#cli-setup)
+5. [Vue.js Core Concepts](#vuejs-core-concepts)
+   - [Vue Component Structure](#vue-component-structure)
+   - [Reactivity Basics: Variables vs State](#reactivity-basics-variables-vs-state)
+   - [Working with ref() and reactive()](#working-with-ref-and-reactive)
+   - [Two-Way Binding in Vue vs React](#two-way-binding-in-vue-vs-react)
+6. [Component Lifecycle](#component-lifecycle)
+7. [Template Syntax](#template-syntax)
+   - [Directive Placement](#directive-placement)
+8. [Vue Router](#vue-router)
+   - [Router Configuration](#router-configuration)
+   - [RouterLink vs Anchor Tags](#routerlink-vs-anchor-tags)
+   - [Not Found Route Configuration](#not-found-route-configuration)
+9. [Understanding Vue's Internal Working](#understanding-vues-internal-working)
+   - [Virtual DOM](#virtual-dom)
+   - [Reactivity System in Simple Terms](#reactivity-system-in-simple-terms)
+   - [Script Execution and Re-evaluation](#script-execution-and-re-evaluation)
+   - [What Gets Re-Run When Data Changes](#what-gets-re-run-when-data-changes)
+10. [Advanced Topics](#advanced-topics)
+    - [Computed Properties](#computed-properties)
+    - [Type Conversion in Props](#type-conversion-in-props)
+    - [CSS Scoping](#css-scoping)
+    - [The app.use() Method](#the-appuse-method)
+11. [Example App](#example-app)
+
+---
 
 ## Introduction to Frontend Frameworks
 
@@ -45,6 +46,8 @@ Why should you use a frontend framework?
 - Allows breaking down applications into smaller reusable components
 - Helps with modularity, organization, and managing codebases
 - Components have their own state and properties
+
+---
 
 ## Why Choose Vue.js?
 
@@ -64,12 +67,16 @@ Vue's core library is very lightweight (~20KB gzipped), which contributes to:
 
 This makes Vue fast, especially for small to medium apps.
 
+---
+
 ## React vs Vue
 
 - **Vue → Simpler Setup:** Easier to start with, thanks to its built-in reactivity and smaller learning curve
 - **React → More Scalable:** Better for large applications with complex state management and component reuse
 - **Vue → Reactive & Lightweight:** Native reactivity makes state management easier without extra libraries
 - **React → Rich Ecosystem:** Huge community, more third-party libraries, and strong corporate backing
+
+---
 
 ## Getting Started with Vue
 
@@ -183,10 +190,15 @@ Package.json for a Vue project typically includes:
 
 ```json
 "devDependencies": {
-  "@vitejs/plugin-vue": "^5.0.5", // Vite plugin for Vue, enables Vue.js support in Vite
-  "vite": "^5.3.1" // Vite development server and build tool
+  "@vitejs/plugin-vue": "^5.0.5",
+  "vite": "^5.3.1"
 }
 ```
+
+- `@vitejs/plugin-vue` → Vite plugin for Vue, enables Vue.js support in Vite
+- `vite` → Vite development server and build tool
+
+---
 
 ## Vue.js Core Concepts
 
@@ -238,10 +250,7 @@ const message = ref("Hello from Vue.js!");
 In Vue.js, there's an important distinction between regular variables and reactive state:
 
 - **Regular variables**: If you define a normal variable (like `let online = "not available";`), changes to that variable won't trigger reactivity or re-rendering in the template.
-
 - **Reactive state**: To make a variable reactive (like state in React), you need to use `ref()` or `reactive()`, which allows Vue to track changes and re-render the component when necessary.
-
-Example:
 
 ```javascript
 // Not reactive - changes won't update the UI
@@ -256,12 +265,11 @@ When you use `ref()`, Vue makes the value reactive through a special `.value` pr
 - In script sections, you must use `status.value = "online"` to change the value
 - In templates, Vue automatically unwraps refs, so you can use `{{ status }}` directly
 
-### Working with `ref()` and `reactive()`
+### Working with ref() and reactive()
 
 Vue offers two main ways to create reactive state:
 
-**ref()**:
-
+**ref():**
 - Can hold any value type (primitives or objects)
 - Access/modify with `.value` property in script
 - No `.value` needed in templates (automatic unwrapping)
@@ -273,8 +281,7 @@ const count = ref(0);
 count.value++;
 ```
 
-**reactive()**:
-
+**reactive():**
 - Only works with objects, not primitive values
 - No `.value` needed, modify properties directly
 - Cannot be reassigned to a new object
@@ -296,14 +303,16 @@ Comparison with React:
 
 ### Two-Way Binding in Vue vs React
 
-**Vue.js**:
+**Vue.js:**
+
 Two-way data binding is automatic with `v-model`. It handles both reading the input value and updating the bound variable.
 
 ```html
 <input v-model="message" />
 ```
 
-**React**:
+**React:**
+
 You must manually implement two-way binding using controlled components:
 
 ```jsx
@@ -315,6 +324,8 @@ You must manually implement two-way binding using controlled components:
 ```
 
 Vue automates two-way binding, while React requires explicit state and event handling.
+
+---
 
 ## Component Lifecycle
 
@@ -342,6 +353,8 @@ onMounted(async () => {
 });
 ```
 
+---
+
 ## Template Syntax
 
 Vue uses a declarative template syntax that extends HTML with directives:
@@ -351,8 +364,6 @@ Vue uses a declarative template syntax that extends HTML with directives:
 - `v-bind` or `:`: Binding attributes
 - `v-on` or `@`: Event handling
 - `v-model`: Two-way binding
-
-Example:
 
 ```html
 <template>
@@ -397,6 +408,8 @@ The `v-for` directive should always be placed on the element or component that n
 ```
 
 Put `v-for` on the element that should appear multiple times.
+
+---
 
 ## Vue Router
 
@@ -467,6 +480,8 @@ This route:
 
 Vue Router first checks defined routes like `/jobs`, and if none match, it falls back to the catch-all route.
 
+---
+
 ## Understanding Vue's Internal Working
 
 ### Virtual DOM
@@ -483,26 +498,34 @@ This minimizes expensive DOM operations and makes Vue applications fast.
 
 Think of Vue's reactivity system like a smart notification system for your data:
 
-1. **Creating Reactive Data**: When you create a reactive variable with `ref()` or `reactive()`, Vue puts a special "observer" on that data. It's like putting a tracking device on a package.
+**1. Creating Reactive Data:**
+
+When you create a reactive variable with `ref()` or `reactive()`, Vue puts a special "observer" on that data. It's like putting a tracking device on a package.
 
 ```javascript
 const count = ref(0); // Vue is now watching this value
 ```
 
-2. **Tracking Usage**: When your template or computed properties use this data, Vue takes note. It's like saying "the header needs to know when count changes" or "this calculation depends on count".
+**2. Tracking Usage:**
+
+When your template or computed properties use this data, Vue takes note. It's like saying "the header needs to know when count changes" or "this calculation depends on count".
 
 ```html
 <h1>Count: {{ count }}</h1>
 <!-- Vue remembers that this h1 uses count -->
 ```
 
-3. **Detecting Changes**: When the data changes, the observer notices and tells Vue. It's like getting a notification when the package moves.
+**3. Detecting Changes:**
+
+When the data changes, the observer notices and tells Vue. It's like getting a notification when the package moves.
 
 ```javascript
 count.value = 5; // The observer notices this change
 ```
 
-4. **Updating Only What's Needed**: Vue then only updates the parts of the UI that used that data. It doesn't rebuild the entire page - just the parts that care about the changed data.
+**4. Updating Only What's Needed:**
+
+Vue then only updates the parts of the UI that used that data. It doesn't rebuild the entire page — just the parts that care about the changed data.
 
 This is much more efficient than checking everything on the page to see if it needs to update.
 
@@ -510,51 +533,46 @@ This is much more efficient than checking everything on the page to see if it ne
 
 Understanding how and when Vue runs your code is important:
 
-1. **When the Component First Loads**:
+**When the Component First Loads:**
+- Your entire `<script>` section runs once
+- Variables are created, functions are defined
+- Template is rendered for the first time
+- Lifecycle hooks like `onMounted` are called
 
-   - Your entire `<script>` section runs once
-   - Variables are created, functions are defined
-   - Template is rendered for the first time
-   - Lifecycle hooks like `onMounted` are called
-
-2. **When Reactive Data Changes**:
-   - Your `<script>` section does NOT run again
-   - Only the template re-renders with the new data
+**When Reactive Data Changes:**
+- Your `<script>` section does NOT run again
+- Only the template re-renders with the new data
 
 ### What Gets Re-Run When Data Changes
 
 When a reactive value changes (like a `ref`, `reactive` object, or prop), here's what happens:
 
-1. **The Main Script**: DOES NOT run again
+**1. The Main Script: DOES NOT run again**
+- All your variable definitions, function definitions, etc. stay as they are
+- This is different from React, where the whole component function runs again
 
-   - All your variable definitions, function definitions, etc. stay as they are
-   - This is different from React, where the whole component function runs again
+**2. The Template: DOES re-evaluate**
+- Vue looks at your template again with the new data values
+- Updates the virtual DOM and then the real DOM
 
-2. **The Template**: DOES re-evaluate
+**3. Template Functions: DO run again**
+- Any function called directly from the template will run every time the template re-renders
 
-   - Vue looks at your template again with the new data values
-   - Updates the virtual DOM and then the real DOM
+```html
+<!-- This function runs on EVERY template re-render -->
+<p>{{ formatDate(createDate) }}</p>
+```
 
-3. **Template Functions**: DO run again
+**4. Computed Properties: Only run if dependencies change**
+- Computed properties are smart and only recalculate when data they use changes
+- They're cached, so they're very efficient
 
-   - Any function called directly from the template will run every time the template re-renders
+```javascript
+// Only recalculates when count.value changes
+const doubleCount = computed(() => count.value * 2);
+```
 
-   ```html
-   <!-- This function runs on EVERY template re-render -->
-   <p>{{ formatDate(createDate) }}</p>
-   ```
-
-4. **Computed Properties**: Only run if dependencies change
-
-   - Computed properties are smart and only recalculate when data they use changes
-   - They're cached, so they're very efficient
-
-   ```javascript
-   // Only recalculates when count.value changes
-   const doubleCount = computed(() => count.value * 2);
-   ```
-
-Let's look at an example:
+**Full Example:**
 
 ```vue
 <script setup>
@@ -593,7 +611,6 @@ function logMessage() {
 ```
 
 When the "Increment" button is clicked:
-
 1. `count.value` changes
 2. Template re-evaluates
 3. `logMessage()` runs (because it's called in the template)
@@ -601,6 +618,8 @@ When the "Increment" button is clicked:
 5. The DOM updates only where needed
 
 If we had changed `name.value` instead, `doubleCount` would NOT recalculate because it doesn't depend on `name`.
+
+---
 
 ## Advanced Topics
 
@@ -647,15 +666,15 @@ props: {
 If you pass a string value to a Number prop:
 
 ```html
+<!-- Vue will convert "4" string to number 4 -->
 <JobListing limit="4" />
-<!-- Vue will convert to number -->
 ```
 
 However, it's best practice to use binding for the correct type:
 
 ```html
-<JobListing :limit="4" />
 <!-- Explicitly passing a number -->
+<JobListing :limit="4" />
 ```
 
 ### CSS Scoping
@@ -672,7 +691,6 @@ h2 {
 ```
 
 The `scoped` attribute ensures styles only affect:
-
 - The component itself
 - Child components only if they don't have their own scoped styles
 - It doesn't affect siblings or parent components
@@ -692,11 +710,12 @@ app.mount("#app");
 ```
 
 Common plugins added with `app.use()`:
-
 - Router for navigation
 - Vuex/Pinia for state management
 - Toast notifications
 - Form validation
+
+---
 
 ## Example App
 
@@ -781,10 +800,9 @@ onMounted(async () => {
 ```
 
 This component demonstrates:
-
 - Reactive state with `ref()`
 - Event handling with `@click`
-- Conditional rendering with `v-if`/`v-else-if`/`v-else`
+- Conditional rendering with `v-if` / `v-else-if` / `v-else`
 - List rendering with `v-for`
 - Two-way binding with `v-model`
 - Form handling with `@submit.prevent`
